@@ -9,125 +9,136 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-theme="light">
+<body data-theme="dark">
 
-  <!-- ===== NAVIGASI SIDEBAR ===== -->
-  <nav class="sidebar" id="sidebar">
+  <!-- ===== NAVBAR ATAS ===== -->
+  <header class="topbar">
     <a href="#home" class="logo nav-link" data-page="home">GALIH<span class="logo-dot">.</span></a>
-    <ul class="nav-links">
-      <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
-      <li><a href="#works" class="nav-link" data-page="works">Works</a></li>
-      <li><a href="#photography" class="nav-link" data-page="photography">Gallery</a></li>
-      <li><a href="#about" class="nav-link" data-page="about">About</a></li>
-      <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
-    </ul>
-    <div class="sidebar-footer">
-      <button class="theme-toggle" id="themeToggle" title="Ganti tema">🌙 Tema</button>
-      <p>© 2026 Galih</p>
+    <nav class="topnav" id="topnav">
+      <a href="#home" class="nav-link active" data-page="home">Home</a>
+      <a href="#gallery" class="nav-link" data-page="gallery">Gallery</a>
+      <a href="#projects" class="nav-link" data-page="projects">Projects</a>
+      <a href="#videos" class="nav-link" data-page="videos">Videos</a>
+      <a href="#about" class="nav-link" data-page="about">About</a>
+      <a href="#journal" class="nav-link" data-page="journal">Blog</a>
+    </nav>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggle" title="Ganti tema">🌙</button>
+      <a href="#contact" class="btn-contact nav-link" data-page="contact">Contact</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- Tab kecil untuk membuka sidebar yang disembunyikan -->
-  <button class="sidebar-tab" id="sidebarTab" aria-label="Tampilkan sidebar">»</button>
-
-  <!-- Tombol menu khusus HP -->
-  <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
-    <span></span><span></span><span></span>
-  </button>
-
-  <!-- ===== KONTEN UTAMA ===== -->
+  <!-- ===== HALAMAN ===== -->
   <main class="main-content">
 
-    <!-- ===== HALAMAN: HOME ===== -->
+    <!-- HOME -->
     <section class="page active" id="page-home">
       <div class="hero">
         <div class="hero-text">
-          <p class="hero-eyebrow">Fotografer · Visual Storyteller</p>
-          <h1 class="hero-title">
-            Capturing Moments.<br>
-            <span class="hero-title-accent">Creating Stories.</span>
-          </h1>
+          <h1 class="hero-title">Hello, I'm<br><span class="hero-title-accent">Galih Naufal</span></h1>
+          <p class="hero-tagline">A Creator. A Dreamer. A Visual Storyteller.</p>
           <p class="hero-desc">
-            Exploring the world through photography, visual storytelling,
-            and creative experiments.
+            Welcome to my portfolio. Here you'll find my photos, video edits,
+            and projects.
           </p>
-          <a href="#works" class="btn btn-dark nav-link" data-page="works">Explore My Work →</a>
+          <a href="#gallery" class="btn btn-grad nav-link" data-page="gallery">Explore My Work →</a>
+          <div class="hero-socials">
+            <a href="https://instagram.com/username" target="_blank" aria-label="Instagram">Ig</a>
+            <a href="mailto:emailmu@gmail.com" aria-label="Email">Em</a>
+            <a href="https://linkedin.com/in/username" target="_blank" aria-label="LinkedIn">In</a>
+          </div>
         </div>
         <div class="hero-visual">
-          <div class="hero-photo-frame">
-            <img class="hero-photo-placeholder" src="assets/images/hero.jpg" alt="Foto utama Galih">
-          </div>
-          <div class="hero-decoration hero-deco-circle"></div>
-          <div class="hero-decoration hero-deco-lime"></div>
-          <div class="hero-meta">
-            <p><strong>Based in</strong><br>Indonesia</p>
-            <p><strong>Focus</strong><br>Photography & Design</p>
+          <div class="hero-blob hero-blob-1"></div>
+          <div class="hero-blob hero-blob-2"></div>
+          <div class="hero-photo-wrap">
+            <img class="hero-photo" src="assets/images/hero.jpg" alt="Foto Galih"
+                 onerror="this.style.display='none'">
+            <div class="hero-badge" id="heroBadge">
+              <p class="hero-badge-title">Latest Photo</p>
+              <p class="hero-badge-name" id="heroBadgeName">—</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== HALAMAN: WORKS ===== -->
-    <section class="page" id="page-works">
+    <!-- GALLERY -->
+    <section class="page" id="page-gallery">
       <div class="page-inner">
-        <p class="section-label">Portfolio 2024 — 2026</p>
-        <h2 class="section-title">Selected Works</h2>
-        <div class="filter-bar" id="filterBar">
-          <button class="filter-btn active" data-filter="All">All</button>
-          <button class="filter-btn" data-filter="Photography">Photography</button>
-          <button class="filter-btn" data-filter="Video Editing">Video Editing</button>
-          <button class="filter-btn" data-filter="Creative Design">Creative Design</button>
-          <button class="filter-btn" data-filter="Academic Projects">Academic</button>
-        </div>
-        <div class="works-grid" id="worksGrid"></div>
-
-        <h2 class="section-title" style="margin-top:80px">Video Editing</h2>
-        <div class="video-grid" id="videoGrid"></div>
-
-        <p class="section-label" style="margin-top:80px">University Works</p>
-        <h2 class="section-title">Academic Projects</h2>
-        <div class="academic-list" id="academicList"></div>
-      </div>
-    </section>
-
-    <!-- ===== HALAMAN: PHOTOGRAPHY ===== -->
-    <section class="page" id="page-photography">
-      <div class="page-inner">
-        <p class="section-label">Through The Lens</p>
-        <h2 class="section-title">Photography Collection</h2>
+        <h2 class="section-title">Gallery <span class="spark">✦</span></h2>
+        <p class="section-sub">Moments captured, stories in frames.</p>
         <div class="filter-bar" id="photoFilterBar">
           <button class="filter-btn active" data-photo-filter="All">All</button>
-          <button class="filter-btn" data-photo-filter="Macro">Macro</button>
           <button class="filter-btn" data-photo-filter="Nature">Nature</button>
+          <button class="filter-btn" data-photo-filter="Macro">Macro</button>
           <button class="filter-btn" data-photo-filter="Landscape">Landscape</button>
           <button class="filter-btn" data-photo-filter="Street">Street</button>
           <button class="filter-btn" data-photo-filter="Experimental">Experimental</button>
         </div>
-        <div class="photo-grid" id="photoGrid"></div>
+        <div class="gallery-grid" id="photoGrid"></div>
       </div>
     </section>
 
-    <!-- ===== HALAMAN: ABOUT ===== -->
+    <!-- PROJECTS -->
+    <section class="page" id="page-projects">
+      <div class="page-inner">
+        <h2 class="section-title">Projects <span class="spark">✦</span></h2>
+        <p class="section-sub">Ideas into reality.</p>
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="All">All</button>
+          <button class="filter-btn" data-filter="Photography">Photography</button>
+          <button class="filter-btn" data-filter="Video Editing">Video</button>
+          <button class="filter-btn" data-filter="Creative Design">Design</button>
+          <button class="filter-btn" data-filter="Academic Projects">Academic</button>
+        </div>
+        <div class="projects-grid" id="worksGrid"></div>
+
+        <h2 class="section-title" style="margin-top:80px">Academic <span class="spark">✦</span></h2>
+        <p class="section-sub">University assignments & research.</p>
+        <div class="academic-list" id="academicList"></div>
+      </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section class="page" id="page-videos">
+      <div class="page-inner">
+        <h2 class="section-title">Videos <span class="spark">✦</span></h2>
+        <p class="section-sub">Capture. Edit. Inspire.</p>
+        <div class="videos-layout">
+          <div class="video-player" id="videoPlayer">
+            <p class="video-hint">Pilih video di samping untuk melihat pratinjaunya ↗</p>
+          </div>
+          <div class="video-list" id="videoGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
     <section class="page" id="page-about">
       <div class="page-inner">
-        <p class="section-label">About Me</p>
-        <h2 class="section-title">A Curious Mind,<br>With a Creative Heart.</h2>
         <div class="about-layout">
           <div class="about-text">
+            <h2 class="section-title">About Me <span class="spark">✦</span></h2>
+            <p class="section-sub">Get to know me better.</p>
             <p class="about-intro">
-              Halo! Saya Galih — seorang penggemar fotografi dan visual storytelling.
-              Saya percaya setiap momen kecil menyimpan cerita yang layak dikenang.
+              HI! I'm Galih, a passionate creator who loves photography,
+              video editing, and exploring technology. I enjoy turning
+              ideas into visual stories and I'm always looking for new challenges.
             </p>
-            <p class="about-paragraph">
-              Placeholder: tulis perjalanan kreatifmu di sini. Kapan mulai fotografi,
-              apa yang membuatmu jatuh cinta pada visual, dan ke mana arahmu ke depan.
-            </p>
-            <h3 class="about-subtitle">Skills</h3>
             <div class="skill-tags">
-              <span class="skill-tag">Photography</span>
-              <span class="skill-tag">Video Editing</span>
-              <span class="skill-tag">Graphic Design</span>
-              <span class="skill-tag">Visual Storytelling</span>
+              <span class="skill-tag">📷 Photography</span>
+              <span class="skill-tag">🎬 Video Editing</span>
+              <span class="skill-tag">🎨 Design</span>
+              <span class="skill-tag">✍️ Storytelling</span>
+            </div>
+            <div class="stats-row">
+              <div class="stat"><h3>2+</h3><p>Years Experience</p></div>
+              <div class="stat"><h3>50+</h3><p>Projects</p></div>
+              <div class="stat"><h3>10K+</h3><p>Total Views</p></div>
             </div>
             <h3 class="about-subtitle">Education</h3>
             <p class="about-paragraph">
@@ -135,29 +146,59 @@
             </p>
           </div>
           <div class="about-visual">
-            <img class="about-photo" src="assets/images/profil.jpg" alt="Foto profil Galih">
-            <div class="about-deco"></div>
+            <div class="hero-blob hero-blob-1"></div>
+            <img class="about-photo" src="assets/images/profil.jpg" alt="Foto profil"
+                 onerror="this.style.display='none'">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== HALAMAN: CONTACT ===== -->
+    <!-- JOURNAL / BLOG -->
+    <section class="page" id="page-journal">
+      <div class="page-inner">
+        <h2 class="section-title">Blog & Journal <span class="spark">✦</span></h2>
+        <p class="section-sub">Thoughts, tips, and stories.</p>
+        <div class="journal-grid" id="journalGrid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
     <section class="page" id="page-contact">
-      <div class="page-inner contact">
-        <p class="section-label">Get In Touch</p>
-        <h2 class="section-title">Let's Create<br>Something Together.</h2>
-        <div class="contact-links">
-          <a href="https://instagram.com/username" target="_blank" class="contact-link">Instagram ↗</a>
-          <a href="mailto:emailmu@gmail.com" class="contact-link">Email ↗</a>
-          <a href="https://linkedin.com/in/username" target="_blank" class="contact-link">LinkedIn ↗</a>
-          <a href="#" class="contact-link">Behance ↗</a>
+      <div class="page-inner contact-layout">
+        <div class="contact-info">
+          <h2 class="section-title">Contact Me <span class="spark">✦</span></h2>
+          <p class="section-sub">Let's create something together!</p>
+          <p class="about-paragraph">
+            Have a project, collaboration, or just want to say hi?
+            Feel free to reach out.
+          </p>
+          <div class="contact-rows">
+            <p><span class="cr-icon">✉</span> <a href="mailto:emailmu@gmail.com">emailmu@gmail.com</a></p>
+            <p><span class="cr-icon">Ig</span> <a href="https://instagram.com/username" target="_blank">@username</a></p>
+            <p><span class="cr-icon">Yt</span> <a href="https://youtube.com/@username" target="_blank">Galih Naufal</a></p>
+          </div>
         </div>
-        <p class="contact-copy">© 2026 Galih. Made with curiosity.</p>
+        <form class="contact-form" id="contactForm">
+          <input type="text" name="nama" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <textarea name="pesan" rows="5" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn btn-grad">Send Message →</button>
+          <p class="form-note" id="formNote"></p>
+        </form>
       </div>
     </section>
 
   </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">×</button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <div class="lightbox-info" id="lightboxInfo"></div>
+    </div>
+  </div>
 
   <script src="js/projects.js"></script>
   <script src="js/main.js"></script>
