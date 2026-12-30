@@ -6,7 +6,7 @@
 const themeToggle = document.getElementById("themeToggle");
 function setTheme(t) {
   document.body.dataset.theme = t;
-  themeToggle.textContent = t === "dark" ? "☀️" : "🌙";
+  themeToggle.textContent = t === "dark" ? "🌙" : "☀️";
   try { localStorage.setItem("galih-theme", t); } catch (e) {}
 }
 let saved = "dark";
@@ -56,6 +56,10 @@ document.getElementById("lightboxClose").addEventListener("click", () =>
   lightbox.classList.remove("open"));
 lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox) lightbox.classList.remove("open");
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") lightbox.classList.remove("open");
 });
 
 /* ---------- 4. GALLERY ---------- */

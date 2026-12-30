@@ -1,0 +1,59 @@
+/* TEMA KOSMIK (gelap) & PAGI (terang). Hapus <link> file ini di index.html untuk kembali ke desain lama. */
+:root{--font-display:'Manrope',Arial,sans-serif;--font-body:'Manrope',Arial,sans-serif}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
+
+/* 1. Warna dan langit */
+body[data-theme="dark"]{--bg:#090c22;--panel:#151a3a;--accent:#7c9bff;--grad:linear-gradient(100deg,#f7a8d0,#a875ff 50%,#3f9bff);
+--orb:radial-gradient(circle at 38% 35%,#fff,#d8dcf5 45%,#9ea6d8 72%);--orb-glow:0 0 80px 20px rgba(170,180,255,.35);
+--deco:radial-gradient(1.5px 1.5px at 20px 30px,#fff9,transparent 100%),radial-gradient(1px 1px at 90px 120px,#fff7,transparent 100%),radial-gradient(1px 1px at 160px 70px,#fff5,transparent 100%),radial-gradient(800px 500px at 90% 0,#5b3fb055,transparent 65%),radial-gradient(700px 500px at 0 100%,#2448a055,transparent 65%);
+--deco-size:190px 170px,230px 210px,170px 190px,100% 100%,100% 100%}
+body[data-theme="light"]{--bg:#dcefff;--panel:#fff;--text:#172446;--muted:#4b5b82;--accent:#2563eb;--grad:linear-gradient(100deg,#2563eb,#8b4fd6 55%,#d9467a);
+--orb:radial-gradient(circle,#fffbe6,#ffe08a 55%,#ffb65c);--orb-glow:0 0 90px 35px rgba(255,200,90,.55);
+--deco:radial-gradient(220px 60px at 15% 88%,#fff,transparent 70%),radial-gradient(300px 80px at 55% 96%,#fff,transparent 70%),radial-gradient(260px 70px at 80% 18%,#fffc,transparent 70%),linear-gradient(#b9dcff,#eaf6ff 55%,#fff1e6);
+--deco-size:100% 100%}
+body{background-size:var(--deco-size)}
+
+/* 2. Navigasi */
+.topbar{border-bottom:0}
+.topnav .nav-link.active{background:none;color:var(--accent);font-weight:700;border-bottom:2px solid var(--accent)}
+.only-mobile{display:none}
+
+/* 3. Home */
+.hero{position:relative;overflow:hidden}
+.hero-text{position:relative;z-index:2}
+.hero-title-accent{background:none;color:var(--text)}
+.hero-visual{align-self:stretch;max-width:none;display:flex;align-items:flex-end;justify-content:center}
+.hero-visual::before{content:"";position:absolute;top:8%;left:4%;width:min(300px,60%);aspect-ratio:1;border-radius:50%;background:var(--orb);box-shadow:var(--orb-glow)}
+.hero-blob{display:none}
+.hero-photo-wrap{width:min(100%,480px);height:88%}
+.hero-photo{height:100%;max-height:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;
+-webkit-mask-image:radial-gradient(52% 60% at 50% 58%,#000 55%,transparent 100%);mask-image:radial-gradient(52% 60% at 50% 58%,#000 55%,transparent 100%)}
+.hero-badge{bottom:24px;right:0}
+
+/* 4. Galeri: ubin rapi, ubin pertama tinggi */
+.gallery-grid{columns:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
+.gallery-item{position:relative;margin:0;background:linear-gradient(145deg,#3b5bdb,#8b4fd6,#d9679f)}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item img{height:100%}
+.gallery-item figcaption{position:absolute;inset:auto 0 0;color:#fff;background:linear-gradient(transparent,#060819dd);padding-top:32px}
+.photo-cat{background:none;color:#fff;text-transform:none;letter-spacing:0;font-size:12px}
+
+/* 5. Kartu, video, kontak */
+.project-card,.journal-card,.video-item,.contact-form,.stat{background:color-mix(in srgb,var(--panel) 85%,transparent);border-radius:14px}
+.project-thumb{margin:8px 8px 0;border-radius:10px}
+.video-player{flex-direction:column}
+.about-photo{border:0;border-radius:40% 40% 18px 18px}
+.page-inner{overflow-x:hidden}
+
+/* 6. Layar kecil */
+@media(max-width:900px){
+.only-mobile{display:block}
+.hero{overflow-y:auto;justify-content:flex-start;padding:32px 24px;gap:24px}
+.hero-visual{flex:none;width:100%}
+.hero-photo-wrap{height:420px}
+.gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+.lightbox{overflow-y:auto;align-items:flex-start;padding:72px 20px 24px}
+.lightbox-content{flex-direction:column;max-height:none}
+.lightbox-img{max-width:100%;max-height:50vh}
+.lightbox-info{width:100%;min-width:0}
+}
