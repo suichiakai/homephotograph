@@ -16,7 +16,7 @@ themeToggle.addEventListener("click", () =>
   setTheme(document.body.dataset.theme === "dark" ? "light" : "dark"));
 
 /* ---------- 2. PINDAH HALAMAN ---------- */
-function bukaHalaman(target) {
+function gantiHalaman(target) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.getElementById("page-" + target).classList.add("active");
   document.querySelectorAll(".topnav .nav-link").forEach(l =>
@@ -43,12 +43,10 @@ function bukaLightbox(f) {
     <div class="lightbox-meta">
       <span><strong>Taken</strong>${f.tanggal || f.tahun}</span>
       <span><strong>Lokasi</strong>${f.lokasi}</span>
+      <span><strong>Kamera</strong>${f.kamera || "—"}</span>
+      <span><strong>Lensa</strong>${f.lensa || "—"}</span>
       <span><strong>Dimensi</strong>${f.ukuran || "—"}</span>
       <span><strong>Setting</strong>${f.iso} · ${f.aperture} · ${f.shutter}</span>
-    </div>
-    <div class="lightbox-actions">
-      <a class="btn btn-grad" href="${f.gambar}" download>Download</a>
-      <button class="btn btn-ghost" onclick="navigator.clipboard.writeText(location.href);this.textContent='Link disalin!'">Share</button>
     </div>`;
   lightbox.classList.add("open");
 }
@@ -63,10 +61,23 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ---------- 4. GALLERY ---------- */
+const FOTO_PER_HALAMAN = 9;
+let daftarFoto = [], halamanFoto = 0;
+const pager = document.createElement("div");
+pager.className = "pager";
+document.getElementById("photoGrid").after(pager);
+
 function renderPhotos(list) {
+  daftarFoto = list;
+  tampilkanHalaman(0, "");
+}
+
+function tampilkanHalaman(nomor, arah) {
+  halamanFoto = nomor;
   const grid = document.getElementById("photoGrid");
   grid.innerHTML = "";
-  list.forEach((f) => {
+  const isi = daftarFoto.slice(nomor * FOTO_PER_HALAMAN, (nomor + 1) * FOTO_PER_HALAMAN);
+  isi.forEach((f) => {
     const item = document.createElement("figure");
     item.className = "gallery-item";
     item.innerHTML = `
@@ -76,6 +87,34 @@ function renderPhotos(list) {
     item.addEventListener("click", () => bukaLightbox(f));
     grid.appendChild(item);
   });
+
+  // Kotak kosong agar tab "All" selalu berisi 9 tempat
+  if (daftarFoto.length === photos.length) {
+    for (let i = isi.length; i < FOTO_PER_HALAMAN; i++) {
+      grid.insertAdjacentHTML("beforeend", '<div class="gallery-kosong">Segera hadir</div>');
+    }
+  }
+
+  // Animasi geser
+  grid.classList.remove("geser-kiri", "geser-kanan");
+  void grid.offsetWidth; // memulai ulang animasi
+  if (arah) grid.classList.add(arah);
+
+  // Tombol halaman (muncul jika foto lebih dari 10)
+  const total = Math.ceil(daftarFoto.length / FOTO_PER_HALAMAN);
+  pager.innerHTML = "";
+  if (total < 2) return;
+  const tombol = (teks, tujuan) => {
+    const b = document.createElement("button");
+    b.className = "filter-btn";
+    b.textContent = teks;
+    b.disabled = tujuan < 0 || tujuan >= total;
+    b.onclick = () => tampilkanHalaman(tujuan, tujuan > nomor ? "geser-kiri" : "geser-kanan");
+    pager.appendChild(b);
+  };
+  tombol("←", nomor - 1);
+  pager.append(`${nomor + 1} / ${total}`);
+  tombol("→", nomor + 1);
 }
 document.getElementById("photoFilterBar").addEventListener("click", (e) => {
   if (!e.target.classList.contains("filter-btn")) return;
@@ -215,3 +254,44 @@ renderAcademic();
 renderVideos();
 renderJournal();
 renderBadge();
+/* ---------- Tirai layar penuh ---------- */
+let jedaTirai;
+function bukaHalaman(target) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return gantiHalaman(target);
+  let tirai = document.querySelector(".tirai");
+  if (!tirai) {
+    tirai = document.createElement("div");
+    tirai.className = "tirai";
+    document.body.appendChild(tirai);
+  }
+  clearTimeout(jedaTirai);
+  tirai.classList.remove("jalan");
+  void tirai.offsetWidth; // memulai ulang animasi
+  tirai.classList.add("jalan");
+  jedaTirai = setTimeout(() => gantiHalaman(target), 600); // ganti saat layar tertutup
+}
+
+/* ---------- Bulan yang sudah ada berputar menjadi matahari ---------- */
+let jedaLangit;
+document.addEventListener("click", (e) => {
+  const tombol = e.target.closest("#themeToggle");
+  if (!tombol || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const langit = document.querySelector(".hero-visual");
+  const lama = getComputedStyle(langit);
+  const orb = lama.getPropertyValue("--orb");
+  const cahaya = lama.getPropertyValue("--orb-glow");
+
+  // Tahan wujud lama sampai benda langit berada di bawah layar
+  clearTimeout(jedaLangit);
+  langit.style.setProperty("--orb", orb);
+  langit.style.setProperty("--orb-glow", cahaya);
+  jedaLangit = setTimeout(() => {
+    langit.style.removeProperty("--orb");
+    langit.style.removeProperty("--orb-glow");
+  }, 800);
+
+  const opsi = { duration: 1600, easing: "cubic-bezier(.45,0,.55,1)" };
+  const putaran = [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }];
+  langit.animate(putaran, { ...opsi, pseudoElement: "::before" });
+  tombol.animate(putaran, opsi);
+}, true); // true: berjalan sebelum tema diganti
