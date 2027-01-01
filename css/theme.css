@@ -95,3 +95,56 @@ body{background-size:var(--deco-size)}
 .hero-visual::before{transform-origin:50% 450%}
 body{transition:background-color 1.2s,color 1.2s}
 @media(max-width:900px){.page-inner{padding-top:100px}.hero{padding-top:100px;-webkit-mask-image:linear-gradient(transparent 56px,#000 92px);mask-image:linear-gradient(transparent 56px,#000 92px)}}
+
+/* 13. Galaksi dan bulan bertekstur */
+body[data-theme="dark"]{--orb:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27300%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.018%27%20numOctaves%3D%275%27%20seed%3D%277%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.32%200%200%200%200%20.34%200%200%200%200%20.52%203.2%200%200%200%20-1.35%27/%3E%3C/filter%3E%3Cfilter%20id%3D%27k%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.09%27%20numOctaves%3D%273%27%20seed%3D%273%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.4%200%200%200%200%20.42%200%200%200%200%20.6%202.4%200%200%200%20-1.15%27/%3E%3C/filter%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.38%27%20cy%3D%27.35%27%20r%3D%27.7%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff%27/%3E%3Cstop%20offset%3D%27.65%27%20stop-color%3D%27%23d8dcf3%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238d95c8%27/%3E%3C/radialGradient%3E%3CclipPath%20id%3D%27c%27%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27150%27%20r%3D%27150%27/%3E%3C/clipPath%3E%3Cg%20clip-path%3D%27url%28%23c%29%27%3E%3Crect%20width%3D%27300%27%20height%3D%27300%27%20fill%3D%27url%28%23g%29%27/%3E%3Crect%20width%3D%27300%27%20height%3D%27300%27%20filter%3D%27url%28%23n%29%27/%3E%3Crect%20width%3D%27300%27%20height%3D%27300%27%20filter%3D%27url%28%23k%29%27%20opacity%3D%27.7%27/%3E%3C/g%3E%3C/svg%3E") center/100% no-repeat;
+--deco:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Cfilter%20id%3D%27s%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.55%27%20numOctaves%3D%271%27%20seed%3D%2711%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%201%200%200%200%200%201%200%200%200%200%201%2014%200%200%200%20-10.2%27/%3E%3C/filter%3E%3Crect%20width%3D%27600%27%20height%3D%27600%27%20filter%3D%27url%28%23s%29%27/%3E%3C/svg%3E"),linear-gradient(115deg,transparent 35%,#7b5cd633 47%,#c98be02e 52%,#4f7be02b 58%,transparent 70%),radial-gradient(700px 420px at 78% 12%,#6b3fc066,transparent 65%),radial-gradient(600px 400px at 8% 95%,#2456b866,transparent 65%),radial-gradient(420px 300px at 55% 60%,#b0468f22,transparent 70%);
+--deco-size:600px 600px,100% 100%,100% 100%,100% 100%,100% 100%}
+
+/* 14. Logo bintang dan ikon kontak berwarna */
+.logo::before{content:"";display:inline-block;width:20px;height:20px;margin-right:8px;vertical-align:-3px;background:linear-gradient(135deg,#f7a8d0,#a875ff 50%,#3f9bff);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
+.cr-icon{color:#fff;border:0;background:linear-gradient(135deg,#3f9bff,#6d6dff)}
+.contact-rows p:nth-child(2) .cr-icon{background:linear-gradient(135deg,#a875ff,#e0559b)}
+.contact-rows p:nth-child(3) .cr-icon{background:linear-gradient(135deg,#ff6b7a,#d9365c)}
+
+/* 15. Panah dan thumbnail detail foto */
+.foto-nav{position:fixed;top:45%;width:46px;height:46px;border:0;border-radius:50%;background:#ffffffe6;color:#172446;font-size:24px;cursor:pointer;z-index:5}
+.foto-nav.kiri{left:16px}.foto-nav.kanan{right:16px}
+.foto-thumbs{position:fixed;left:0;right:0;bottom:14px;display:flex;gap:8px;overflow-x:auto;padding:4px 16px;justify-content:safe center;z-index:5}
+.foto-thumbs button{flex:none;width:68px;height:46px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:linear-gradient(145deg,#3b5bdb,#d9679f)}
+.foto-thumbs button.aktif{border-color:#fff}
+.foto-thumbs img{width:100%;height:100%;object-fit:cover}
+.lightbox{padding-bottom:84px}
+.lightbox-info{background:var(--panel);border-radius:16px;padding:20px}
+@media(max-width:900px){.foto-nav{top:auto;bottom:76px}}
+
+/* 16. Latar dari file gambar (jika ada) + transisi halus siang-malam.
+   Taruh di assets/images: bg-night.jpg, bg-day.jpg, moon.png, sun.png.
+   Jika file belum ada, latar buatan kode yang tampil. */
+html{background:#090c22;transition:background-color 1.4s}
+body,body[data-theme]{background:transparent}
+html:has(body[data-theme="light"]){background:#dcefff}
+html::before,html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity 1.4s ease}
+html::before{background-image:url("../assets/images/bg-night.jpg"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Cfilter%20id%3D%27s%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.55%27%20numOctaves%3D%271%27%20seed%3D%2711%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%201%200%200%200%200%201%200%200%200%200%201%2014%200%200%200%20-10.2%27/%3E%3C/filter%3E%3Crect%20width%3D%27600%27%20height%3D%27600%27%20filter%3D%27url%28%23s%29%27/%3E%3C/svg%3E"),linear-gradient(115deg,transparent 35%,#7b5cd633 47%,#c98be02e 52%,#4f7be02b 58%,transparent 70%),radial-gradient(700px 420px at 78% 12%,#6b3fc066,transparent 65%),radial-gradient(600px 400px at 8% 95%,#2456b866,transparent 65%),radial-gradient(420px 300px at 55% 60%,#b0468f22,transparent 70%);background-size:cover,600px 600px,100% 100%,100% 100%,100% 100%,100% 100%;background-position:center}
+html::after{opacity:0;background-image:url("../assets/images/bg-day.jpg"),radial-gradient(220px 60px at 15% 88%,#fff,transparent 70%),radial-gradient(300px 80px at 55% 96%,#fff,transparent 70%),radial-gradient(260px 70px at 80% 18%,#fffc,transparent 70%),linear-gradient(#b9dcff,#eaf6ff 55%,#fff1e6);background-size:cover,100% 100%;background-position:center}
+html:has(body[data-theme="light"])::after{opacity:1}
+html:has(body[data-theme="light"])::before{opacity:0}
+body,.nav-link,h1,h2,h3,p,.filter-btn,.project-card,.journal-card,.video-item,.contact-form,.stat,.hero-badge{transition:color 1.4s,background-color 1.4s,border-color 1.4s,transform .3s}
+
+/* Bulan dan matahari: pakai moon.png / sun.png jika ada */
+body[data-theme="dark"] .hero-visual:not([data-tahan])::before,.hero-visual[data-tahan="dark"]::before{background:url("../assets/images/moon.png") center/contain no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27300%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.018%27%20numOctaves%3D%275%27%20seed%3D%277%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.32%200%200%200%200%20.34%200%200%200%200%20.52%203.2%200%200%200%20-1.35%27/%3E%3C/filter%3E%3Cfilter%20id%3D%27k%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.09%27%20numOctaves%3D%273%27%20seed%3D%273%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.4%200%200%200%200%20.42%200%200%200%200%20.6%202.4%200%200%200%20-1.15%27/%3E%3C/filter%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.38%27%20cy%3D%27.35%27%20r%3D%27.7%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff%27/%3E%3Cstop%20offset%3D%27.65%27%20stop-color%3D%27%23d8dcf3%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238d95c8%27/%3E%3C/radialGradient%3E%3CclipPath%20id%3D%27c%27%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27150%27%20r%3D%27150%27/%3E%3C/clipPath%3E%3Cg%20clip-path%3D%27url%28%23c%29%27%3E%3Crect%20width%3D%27300%27%20height%3D%27300%27%20fill%3D%27url%28%23g%29%27/%3E%3Crect%20width%3D%27300%27%20height%3D%27300%27%20filter%3D%27url%28%23n%29%27/%3E%3Crect%20width%3D%27300%27%20height%3D%27300%27%20filter%3D%27url%28%23k%29%27%20opacity%3D%27.7%27/%3E%3C/g%3E%3C/svg%3E") center/100% no-repeat;box-shadow:0 0 80px 20px rgba(170,180,255,.35)}
+body[data-theme="light"] .hero-visual:not([data-tahan])::before,.hero-visual[data-tahan="light"]::before{background:url("../assets/images/sun.png") center/contain no-repeat,radial-gradient(circle,#fffbe6,#ffe08a 55%,#ffb65c);box-shadow:0 0 90px 35px rgba(255,200,90,.55)}
+
+/* 17. Halaman detail */
+.project-card,.journal-card{cursor:pointer}
+.detail{width:min(760px,92vw);max-height:88vh;margin:auto;padding:0;border:0;border-radius:20px;background:var(--panel);color:var(--text);overflow-y:auto}
+.detail::backdrop{background:#04061acc;backdrop-filter:blur(6px)}
+.detail img{display:block;width:100%;max-height:380px;object-fit:cover}
+.detail-isi{padding:28px;line-height:1.7}
+.detail-isi h2{margin:6px 0 14px}
+.detail-isi p{white-space:pre-line}
+.detail-label{color:var(--accent);font-size:13px;font-weight:700}
+.detail-link{display:inline-block;margin-top:18px;padding:12px 22px;border-radius:30px;background:var(--grad);color:#fff;text-decoration:none;font-weight:700}
+.detail-tutup{position:sticky;top:12px;float:right;margin:12px 12px -54px 0;width:42px;height:42px;border:0;border-radius:50%;background:#ffffffe6;color:#172446;font-size:22px;cursor:pointer;z-index:2}
+.detail[open]{animation:munculDetail .35s ease}
+@keyframes munculDetail{from{opacity:0;transform:translateY(24px)}}

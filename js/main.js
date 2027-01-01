@@ -48,6 +48,7 @@ function bukaLightbox(f) {
       <span><strong>Dimensi</strong>${f.ukuran || "—"}</span>
       <span><strong>Setting</strong>${f.iso} · ${f.aperture} · ${f.shutter}</span>
     </div>`;
+  tampilkanThumb(f);
   lightbox.classList.add("open");
 }
 document.getElementById("lightboxClose").addEventListener("click", () =>
@@ -239,12 +240,30 @@ function renderBadge() {
   badge.addEventListener("click", () => { bukaHalaman("gallery"); });
 }
 
-/* ---------- 10. FORM KONTAK (tampilan dulu, tanpa server) ---------- */
-document.getElementById("contactForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  document.getElementById("formNote").textContent =
-    "✓ Pesan tersimpan secara lokal (demo). Nanti kita sambungkan ke Formspree/email.";
-  e.target.reset();
+/* ---------- 10. FORM KONTAK (dikirim lewat Formspree) ---------- */
+document.getElementById("contactForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); // jangan pindah halaman
+  const form = e.target;
+  const catatan = document.getElementById("formNote");
+  const tombol = form.querySelector("button[type=submit]");
+
+  tombol.disabled = true; // cegah terkirim dua kali
+  catatan.textContent = "Mengirim...";
+
+  try {
+    const jawaban = await fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { Accept: "application/json" }
+    });
+    if (!jawaban.ok) throw new Error(jawaban.status);
+    catatan.textContent = "✓ Pesan terkirim. Terima kasih!";
+    form.reset();
+  } catch (error) {
+    console.error("Gagal mengirim form:", error);
+    catatan.textContent = "✗ Pesan gagal dikirim. Coba lagi atau hubungi lewat email.";
+  }
+  tombol.disabled = false;
 });
 
 /* ---------- JALANKAN SEMUA ---------- */
@@ -277,21 +296,111 @@ document.addEventListener("click", (e) => {
   const tombol = e.target.closest("#themeToggle");
   if (!tombol || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const langit = document.querySelector(".hero-visual");
-  const lama = getComputedStyle(langit);
-  const orb = lama.getPropertyValue("--orb");
-  const cahaya = lama.getPropertyValue("--orb-glow");
-
   // Tahan wujud lama sampai benda langit berada di bawah layar
   clearTimeout(jedaLangit);
-  langit.style.setProperty("--orb", orb);
-  langit.style.setProperty("--orb-glow", cahaya);
-  jedaLangit = setTimeout(() => {
-    langit.style.removeProperty("--orb");
-    langit.style.removeProperty("--orb-glow");
-  }, 800);
+  langit.dataset.tahan = document.body.dataset.theme;
+  jedaLangit = setTimeout(() => delete langit.dataset.tahan, 800);
 
   const opsi = { duration: 1600, easing: "cubic-bezier(.45,0,.55,1)" };
   const putaran = [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }];
   langit.animate(putaran, { ...opsi, pseudoElement: "::before" });
   tombol.animate(putaran, opsi);
 }, true); // true: berjalan sebelum tema diganti
+
+/* ---------- Panah, thumbnail, dan geser di detail foto ---------- */
+let fotoAktif;
+
+function geserFoto(langkah) {
+  const i = daftarFoto.indexOf(fotoAktif);
+  bukaLightbox(daftarFoto[(i + langkah + daftarFoto.length) % daftarFoto.length]);
+}
+
+function buatTombol(kelas, teks, aksi) {
+  const b = document.createElement("button");
+  b.className = kelas;
+  b.textContent = teks;
+  b.addEventListener("click", aksi);
+  lightbox.appendChild(b);
+}
+buatTombol("foto-nav kiri", "‹", () => geserFoto(-1));
+buatTombol("foto-nav kanan", "›", () => geserFoto(1));
+
+const deretThumb = document.createElement("div");
+deretThumb.className = "foto-thumbs";
+lightbox.appendChild(deretThumb);
+
+function tampilkanThumb(foto) {
+  fotoAktif = foto;
+  deretThumb.innerHTML = "";
+  daftarFoto.forEach((f) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", f.judul);
+    b.className = f === foto ? "aktif" : "";
+    b.innerHTML = `<img src="${f.gambar}" alt="" onerror="this.style.display='none'">`;
+    b.addEventListener("click", () => bukaLightbox(f));
+    deretThumb.appendChild(b);
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!lightbox.classList.contains("open")) return;
+  if (e.key === "ArrowLeft") geserFoto(-1);
+  if (e.key === "ArrowRight") geserFoto(1);
+});
+
+let awalSentuh = 0;
+lightbox.addEventListener("touchstart", (e) => (awalSentuh = e.touches[0].clientX), { passive: true });
+lightbox.addEventListener("touchend", (e) => {
+  if (e.target.closest(".foto-thumbs")) return;
+  const jarak = e.changedTouches[0].clientX - awalSentuh;
+  if (Math.abs(jarak) > 50) geserFoto(jarak < 0 ? 1 : -1);
+});
+
+/* ---------- Halaman detail proyek dan artikel ---------- */
+const detail = document.createElement("dialog");
+detail.className = "detail";
+document.body.appendChild(detail);
+
+function bukaDetail(data) {
+  const label = [data.kategori || data.mataKuliah, data.tahun || data.tanggal].filter(Boolean).join(" · ");
+  const tautan = data.link || data.dokumen;
+  detail.innerHTML = `
+    <button class="detail-tutup" aria-label="Tutup">×</button>
+    <img src="${data.gambar}" alt="" onerror="this.remove()">
+    <div class="detail-isi">
+      <p class="detail-label">${label}</p>
+      <h2>${data.judul}</h2>
+      <p>${data.detail || data.isi || data.deskripsi || data.kutipan || ""}</p>
+      ${tautan ? `<a class="detail-link" href="${tautan}" target="_blank" rel="noopener">Buka hasil karya →</a>` : ""}
+    </div>`;
+  detail.querySelector(".detail-tutup").onclick = () => detail.close();
+  detail.showModal(); // tombol Esc otomatis bisa menutup
+  detail.scrollTop = 0;
+}
+
+// Cari data berdasarkan judul pada kartu yang diklik
+function bukaDariKartu(e) {
+  const kartu = e.target.closest(".project-card, .journal-card");
+  if (!kartu) return;
+  const judul = kartu.querySelector("h3").textContent.trim();
+  const data = [...projects, ...academic, ...posts].find((d) => d.judul === judul);
+  if (!data) return;
+  e.preventDefault();
+  bukaDetail(data);
+}
+document.addEventListener("click", bukaDariKartu);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") bukaDariKartu(e);
+});
+
+// Klik area gelap di luar kotak untuk menutup
+detail.addEventListener("click", (e) => {
+  if (e.target === detail) detail.close();
+});
+
+// Agar kartu bisa dipilih dengan tombol Tab
+function siapkanKartu() {
+  document.querySelectorAll(".project-card, .journal-card").forEach((k) => (k.tabIndex = 0));
+}
+siapkanKartu();
+new MutationObserver(siapkanKartu).observe(document.querySelector(".main-content"), { childList: true, subtree: true });
